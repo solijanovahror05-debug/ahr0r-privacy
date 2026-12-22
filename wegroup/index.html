@@ -14,10 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --red:#DC2626;--red2:#7F1D1D;--sun:#FCA5A5;
-  --bg:light-dark(#ffffff,#1F0707);--ink:light-dark(#450a0a,#FEE2E2);
-  --soft:light-dark(#FFF5F5,#2D0E0E);--line:light-dark(#FECACA,#7F1D1D);
-  --muted:light-dark(#8B3A3A,#FCA5A5);--card:light-dark(#ffffff,#7F1D1D)}
+  --red:#e3000f;--red2:#b8000c;--sun:#ffd23f;
+  --bg:light-dark(#ffffff,#0d0f13);--ink:light-dark(#14161b,#f3f4f6);
+  --soft:light-dark(#f4f5f7,#181b21);--line:light-dark(#e3e6eb,#2b2f37);
+  --muted:light-dark(#5b6170,#a4aab5);--card:light-dark(#ffffff,#15181d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -40,20 +40,19 @@ p{margin:0}
 .b-red{background:var(--red);color:#fff;box-shadow:0 12px 30px -12px var(--red)}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:#fff;color:#7F1D1D;border-bottom:1px solid #FEE2E2;padding:12px max(5vw,16px)}
+nav{position:sticky;top:0;z-index:20;background:#fff;color:#14161b;border-bottom:1px solid #eceef1;padding:12px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:24px}
 nav .logo img{height:40px;width:auto}
 nav ul{display:flex;gap:6px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{display:block;padding:10px 14px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15.5px}
-nav ul a:hover{background:#FEE2E2;color:var(--red)}
+nav ul a:hover{background:#fdecee;color:var(--red)}
 nav .btn{min-height:44px;padding:0 20px;font-size:15.5px}
 nav.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.45)}
 @media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
 
 /* hero */
 .hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-top:clamp(28px,4vw,56px)}
-.hero{background:radial-gradient(60% 70% at 78% 45%,#F87171 0%,transparent 70%),radial-gradient(40% 50% at 0% 100%,#7F1D1D,transparent 70%),#DC2626 !important}
-.hero::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:2px solid rgba(254,226,226,.4);border-left-color:transparent;border-bottom-color:transparent;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:auto -10% -55% 30%;height:110%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;position:relative}
 .hero .mark{width:min(380px,80%);margin-bottom:28px}
 .hero h1{font-size:clamp(36px,5.4vw,60px)}
@@ -69,7 +68,7 @@ nav.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){.fl{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
 
 /* facts strip */
-.facts{background:#7F1D1D;color:#fff;padding:28px max(5vw,16px)}
+.facts{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px)}
 .facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .facts b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:900;line-height:1.1;color:var(--sun)}
 .facts span{font-weight:700;opacity:.85}
@@ -79,13 +78,13 @@ nav.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.45)}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
 .course{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s,box-shadow .25s}
-.course:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 24px 40px -24px rgba(220,38,38,.45)}
+.course:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 24px 40px -24px rgba(227,0,15,.55)}
 .ico{width:64px;height:64px;border-radius:20px;background:var(--red);display:grid;place-items:center;color:#fff;font:900 22px Nunito,sans-serif}
 .ico svg{width:34px;height:34px}
 .course p{color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
 .tag{font-size:13.5px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--ink)}
-.tag.k{background:var(--sun);color:#7F1D1D}
+.tag.k{background:var(--sun);color:#14161b}
 .price{display:flex;flex-direction:column;border-top:2px dashed var(--line);padding-top:14px;gap:2px}
 .price div{display:flex;justify-content:space-between;gap:12px;font-weight:700}
 .price strong{font-weight:900;color:var(--red);white-space:nowrap}
@@ -93,7 +92,7 @@ nav.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.45)}
 .course.hot .ico{background:#fff;color:var(--red)}
 .course.hot p{color:rgba(255,255,255,.88)}
 .course.hot .tag{background:rgba(255,255,255,.18);color:#fff}
-.course.hot .tag.k{background:var(--sun);color:#7F1D1D}
+.course.hot .tag.k{background:var(--sun);color:#14161b}
 .course.hot .price{border-color:rgba(255,255,255,.35)}
 .course.hot .price strong{color:var(--sun)}
 
@@ -111,16 +110,16 @@ nav.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.45)}
 .plan.star .amt{color:#fff}.plan.star .amt small{color:rgba(255,255,255,.85)}
 .plan.star li::before{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23e3000f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .plan .who{font-weight:900;font-size:22px}
-.pill{align-self:flex-start;background:var(--sun);color:#7F1D1D;font-weight:900;font-size:13.5px;padding:4px 12px;border-radius:999px}
+.pill{align-self:flex-start;background:var(--sun);color:#14161b;font-weight:900;font-size:13.5px;padding:4px 12px;border-radius:999px}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan.star{transform:none}}
 
 /* kids */
-.kids{background:var(--sun);color:#7F1D1D;overflow:hidden}
+.kids{background:var(--sun);color:#14161b;overflow:hidden}
 .kids .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
-.kids .lead{color:#7F1D1D}
+.kids .lead{color:#4a3410}
 .kids ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:26px 0 30px}
-.kids li{background:#fff;padding:10px 18px;border-radius:999px;font-weight:900;box-shadow:0 6px 0 #F87171}
-.kids li.no{background:transparent;box-shadow:inset 0 0 0 2px rgba(127,29,29,.25);color:#7F1D1D;font-weight:800;text-decoration:line-through}
+.kids li{background:#fff;padding:10px 18px;border-radius:999px;font-weight:900;box-shadow:0 6px 0 #e0b21f}
+.kids li.no{background:transparent;box-shadow:inset 0 0 0 2px rgba(20,22,27,.25);color:#6b5520;font-weight:800;text-decoration:line-through}
 @media(max-width:860px){.kids .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* steps */
@@ -177,9 +176,9 @@ input:focus,select:focus{border-color:var(--red)}
 
 
 /* promo */
-.chips li.gift{background:var(--sun);color:#7F1D1D;border-color:var(--sun)}
+.chips li.gift{background:var(--sun);color:#14161b;border-color:var(--sun)}
 .chips li.open::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#9fe3a8;margin-right:8px;vertical-align:1px}
-.chips li.open.closed::before{background:#FEE2E2}
+.chips li.open.closed::before{background:#ffb3b8}
 .promo{background:var(--bg)}
 .deals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
 .deal{display:flex;gap:22px;align-items:center;border-radius:32px;padding:clamp(22px,3vw,36px)}
@@ -187,15 +186,15 @@ input:focus,select:focus{border-color:var(--red)}
 .deal h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1}
 .deal p{margin-top:8px;font-weight:700}
 .d-gift{background:var(--red);color:#fff}
-.d-fam{background:var(--sun);color:#7F1D1D}
+.d-fam{background:var(--sun);color:#14161b}
 @media(max-width:860px){.deals{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.deal{flex-direction:column;align-items:flex-start}}
 
 /* test */
-.test{background:#7F1D1D;color:#fff}
-.test .lead{color:#FECACA}
+.test{background:var(--ink);color:var(--bg)}
+.test .lead{color:light-dark(#c3c8d1,#5b6170)}
 .subj{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px}
-.subj button{flex:none;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:transparent;color:inherit;font:800 16px Nunito,sans-serif;cursor:pointer}
+.subj button{flex:none;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid light-dark(#3a3f49,#c3c8d1);background:transparent;color:inherit;font:800 16px Nunito,sans-serif;cursor:pointer}
 .subj button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
 .subj button:focus-visible,.opt:focus-visible,.qbox .btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .qbox{background:var(--bg);color:var(--ink);border-radius:32px;padding:clamp(20px,3.5vw,44px);min-height:420px}
@@ -230,7 +229,7 @@ input:focus,select:focus{border-color:var(--red)}
 .ring b{font-size:56px;font-weight:900;line-height:1;color:var(--red)}
 .ring span{font-weight:800;color:var(--muted)}
 .res h3{font-size:clamp(26px,3vw,36px);line-height:1.1}
-.res .lv{display:inline-block;background:var(--sun);color:#7F1D1D;font-weight:900;padding:6px 14px;border-radius:999px;margin:12px 0}
+.res .lv{display:inline-block;background:var(--sun);color:#14161b;font-weight:900;padding:6px 14px;border-radius:999px;margin:12px 0}
 .res p{color:var(--muted);font-weight:700}
 .res .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .review{margin-top:28px;display:none;gap:10px}
@@ -253,7 +252,7 @@ input:focus,select:focus{border-color:var(--red)}
 .wnav{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
 .wr{background:var(--red);color:#fff;border-radius:36px;padding:clamp(26px,4vw,48px);position:relative;overflow:hidden}
 .wr::after{content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:130px;border:22px solid rgba(255,255,255,.14);border-top:0;border-radius:0 0 260px 260px}
-.wday{display:inline-block;background:var(--sun);color:#7F1D1D;font-weight:900;font-size:14px;padding:4px 12px;border-radius:999px}
+.wday{display:inline-block;background:var(--sun);color:#14161b;font-weight:900;font-size:14px;padding:4px 12px;border-radius:999px}
 .wword{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
 .wword b{font-size:clamp(44px,6vw,72px);font-weight:900;line-height:1}
 .say{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--red);display:grid;place-items:center;cursor:pointer}
@@ -266,16 +265,16 @@ input:focus,select:focus{border-color:var(--red)}
 @media(max-width:860px){.wcard{grid-template-columns:minmax(0,1fr)}}
 
 /* instagram */
-.ig{background:#7F1D1D;color:#fff;overflow:hidden}
+.ig{background:#14161b;color:#fff;overflow:hidden}
 .ig .wrap:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center}
-.ig .lead{color:#FECACA}
-.ig .igphone{border-color:#7F1D1D}
-.igphone{background:#fff;color:#7F1D1D;border-radius:40px;padding:22px 18px;border:10px solid #7F1D1D;max-width:360px;width:100%;justify-self:center;box-shadow:0 40px 60px -30px rgba(0,0,0,.55);transform:rotate(3deg)}
+.ig .lead{color:#c3c8d1}
+.ig .igphone{border-color:#2b2f37}
+.igphone{background:#fff;color:#14161b;border-radius:40px;padding:22px 18px;border:10px solid #14161b;max-width:360px;width:100%;justify-self:center;box-shadow:0 40px 60px -30px rgba(0,0,0,.55);transform:rotate(3deg)}
 .igtop{display:flex;gap:14px;align-items:center}
-.igava{width:64px;height:64px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#FCA5A5,#DC2626);flex:none}
+.igava{width:64px;height:64px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ffd23f,#e3000f);flex:none}
 .igava img{width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover}
 .igtop b{display:block;font-size:17px}
-.igtop span{font-size:13.5px;color:#8B3A3A;font-weight:700}
+.igtop span{font-size:13.5px;color:#5b6170;font-weight:700}
 .igbtn{background:var(--red);color:#fff;text-align:center;font-weight:900;border-radius:12px;padding:9px;margin:16px 0}
 .iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .iggrid div{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-weight:900;font-size:13px;text-align:center;padding:4px;line-height:1.15}
@@ -312,13 +311,13 @@ input:focus,select:focus{border-color:var(--red)}
 .cprev p{color:var(--muted);font-weight:700}
 @media(max-width:560px){.cprev{grid-template-columns:minmax(0,1fr)}.cprev img{max-width:240px}}
 
-footer{background:#7F1D1D;color:#FEE2E2;padding:40px max(5vw,16px)}
+footer{background:#14161b;color:#f3f4f6;padding:40px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 footer img{height:44px;width:auto}
 footer p{opacity:.75;font-weight:700;font-size:14.5px}
 footer nav{all:unset;display:flex;flex-wrap:wrap;gap:18px;font-weight:800}
 footer nav a{text-decoration:none;opacity:.9}
-.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(220,38,38,.7);border:3px solid #fff}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(227,0,15,.8);border:3px solid #fff}
 .fab svg{width:26px;height:26px}
 </style>
 </head>
@@ -357,84 +356,84 @@ footer nav a{text-decoration:none;opacity:.9}
 
     <svg class="art" viewBox="0 0 600 540" role="img" aria-label="Turli tillardagi salomlashuv pufakchalari, kitoblar, AI yozilgan noutbuk va SMM telefoni">
       <defs>
-        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#450A0A"/><stop offset="1" stop-color="#1F0707"/></linearGradient>
-        <linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#FEE2E2"/></linearGradient>
-        <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCA5A5"/><stop offset="1" stop-color="#FCA5A5"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#262a33"/><stop offset="1" stop-color="#0d0f13"/></linearGradient>
+        <linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde0e6"/></linearGradient>
+        <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
       </defs>
       <!-- big smile ring -->
       <circle cx="300" cy="300" r="230" fill="#ffffff" opacity=".07"/>
       <circle cx="300" cy="300" r="170" fill="#ffffff" opacity=".07"/>
       <path d="M150 360 Q300 500 450 360" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" opacity=".95"/>
       <!-- floor shadow -->
-      <ellipse cx="300" cy="470" rx="230" ry="20" fill="#7F1D1D" opacity=".45"/>
+      <ellipse cx="300" cy="470" rx="230" ry="20" fill="#7a0008" opacity=".45"/>
 
       <!-- books left -->
       <g transform="translate(70 360)">
-        <rect x="0" y="80" width="150" height="30" rx="6" fill="#7F1D1D"/>
-        <rect x="0" y="80" width="150" height="8" rx="4" fill="#7F1D1D"/>
-        <rect x="140" y="84" width="10" height="22" fill="#FFF5F5"/>
-        <rect x="12" y="50" width="136" height="30" rx="6" fill="#FCA5A5"/>
-        <rect x="12" y="50" width="136" height="8" rx="4" fill="#FEE2E2"/>
+        <rect x="0" y="80" width="150" height="30" rx="6" fill="#14161b"/>
+        <rect x="0" y="80" width="150" height="8" rx="4" fill="#2b2f37"/>
+        <rect x="140" y="84" width="10" height="22" fill="#e9ebef"/>
+        <rect x="12" y="50" width="136" height="30" rx="6" fill="#ffd23f"/>
+        <rect x="12" y="50" width="136" height="8" rx="4" fill="#ffe680"/>
         <rect x="138" y="54" width="10" height="22" fill="#fff"/>
-        <text x="26" y="73" font-family="Nunito" font-weight="900" font-size="15" fill="#7F1D1D">ENGLISH</text>
+        <text x="26" y="73" font-family="Nunito" font-weight="900" font-size="15" fill="#14161b">ENGLISH</text>
         <rect x="4" y="20" width="132" height="30" rx="6" fill="#ffffff"/>
         <rect x="4" y="20" width="132" height="8" rx="4" fill="#fff"/>
-        <rect x="4" y="42" width="132" height="8" rx="2" fill="#FEE2E2"/>
-        <text x="18" y="42" font-family="Nunito" font-weight="900" font-size="15" fill="#DC2626">a² + b² = c²</text>
+        <rect x="4" y="42" width="132" height="8" rx="2" fill="#dde0e6"/>
+        <text x="18" y="42" font-family="Nunito" font-weight="900" font-size="15" fill="#e3000f">a² + b² = c²</text>
       </g>
 
       <!-- laptop -->
       <g transform="translate(205 250)">
         <rect x="0" y="0" width="230" height="150" rx="14" fill="url(#met)"/>
         <rect x="10" y="10" width="210" height="130" rx="8" fill="url(#scr)"/>
-        <circle cx="34" cy="38" r="14" fill="#DC2626"/>
+        <circle cx="34" cy="38" r="14" fill="#e3000f"/>
         <text x="34" y="43" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#fff">AI</text>
         <rect x="56" y="28" width="140" height="10" rx="5" fill="#fff" opacity=".85"/>
         <rect x="56" y="44" width="100" height="10" rx="5" fill="#fff" opacity=".5"/>
-        <rect x="56" y="72" width="150" height="26" rx="13" fill="#DC2626"/>
+        <rect x="56" y="72" width="150" height="26" rx="13" fill="#e3000f"/>
         <rect x="70" y="81" width="96" height="8" rx="4" fill="#fff" opacity=".9"/>
         <rect x="24" y="110" width="120" height="8" rx="4" fill="#fff" opacity=".35"/>
-        <path d="M-24 150 H254 L238 170 H-8 Z" fill="#FFF5F5"/>
+        <path d="M-24 150 H254 L238 170 H-8 Z" fill="#e9ebef"/>
         <path d="M-24 150 H254 L250 156 H-20 Z" fill="#ffffff"/>
-        <rect x="90" y="152" width="50" height="5" rx="2.5" fill="#FECACA"/>
+        <rect x="90" y="152" width="50" height="5" rx="2.5" fill="#c3c8d1"/>
       </g>
 
       <!-- phone right -->
       <g transform="translate(450 236) rotate(8)">
-        <rect x="0" y="0" width="92" height="176" rx="18" fill="#7F1D1D"/>
+        <rect x="0" y="0" width="92" height="176" rx="18" fill="#14161b"/>
         <rect x="6" y="8" width="80" height="160" rx="13" fill="#fff"/>
         <circle cx="22" cy="24" r="8" fill="url(#ph)"/>
-        <rect x="34" y="20" width="40" height="7" rx="3.5" fill="#7F1D1D" opacity=".7"/>
-        <rect x="12" y="38" width="68" height="68" rx="8" fill="#DC2626"/>
+        <rect x="34" y="20" width="40" height="7" rx="3.5" fill="#14161b" opacity=".7"/>
+        <rect x="12" y="38" width="68" height="68" rx="8" fill="#e3000f"/>
         <path d="M24 92 Q46 108 68 92" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-        <path d="M22 124 c0-6 8-8 10-2 c2-6 10-4 10 2 c0 6-10 12-10 12 s-10-6-10-12z" fill="#DC2626"/>
-        <rect x="50" y="122" width="28" height="7" rx="3.5" fill="#7F1D1D" opacity=".5"/>
-        <rect x="14" y="144" width="60" height="7" rx="3.5" fill="#7F1D1D" opacity=".25"/>
+        <path d="M22 124 c0-6 8-8 10-2 c2-6 10-4 10 2 c0 6-10 12-10 12 s-10-6-10-12z" fill="#e3000f"/>
+        <rect x="50" y="122" width="28" height="7" rx="3.5" fill="#14161b" opacity=".5"/>
+        <rect x="14" y="144" width="60" height="7" rx="3.5" fill="#14161b" opacity=".25"/>
       </g>
       <g class="fl d2"><g transform="translate(486 196)">
-        <rect x="0" y="0" width="74" height="40" rx="20" fill="#FCA5A5"/>
-        <text x="37" y="27" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="18" fill="#7F1D1D">SMM</text>
+        <rect x="0" y="0" width="74" height="40" rx="20" fill="#ffd23f"/>
+        <text x="37" y="27" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="18" fill="#14161b">SMM</text>
       </g></g>
 
       <!-- speech bubbles -->
       <g class="fl"><g transform="translate(60 120)">
         <path d="M0 22 a22 22 0 0122-22 h108 a22 22 0 0122 22 v8 a22 22 0 01-22 22 h-84 l-22 18 4-18 h-6 a22 22 0 01-22-22z" fill="#fff"/>
-        <text x="76" y="34" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="24" fill="#DC2626">Hello!</text>
+        <text x="76" y="34" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="24" fill="#e3000f">Hello!</text>
       </g></g>
       <g class="fl d1"><g transform="translate(250 50)">
-        <path d="M0 22 a22 22 0 0122-22 h112 a22 22 0 0122 22 v8 a22 22 0 01-22 22 h-60 l-18 18 2-18 h-36 a22 22 0 01-22-22z" fill="#FCA5A5"/>
-        <text x="78" y="34" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="24" fill="#7F1D1D">Привет!</text>
+        <path d="M0 22 a22 22 0 0122-22 h112 a22 22 0 0122 22 v8 a22 22 0 01-22 22 h-60 l-18 18 2-18 h-36 a22 22 0 01-22-22z" fill="#ffd23f"/>
+        <text x="78" y="34" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="24" fill="#14161b">Привет!</text>
       </g></g>
       <g class="fl d3"><g transform="translate(420 100)">
         <path d="M0 22 a22 22 0 0122-22 h110 a22 22 0 0122 22 v8 a22 22 0 01-22 22 h-36 l-20 18 2-18 h-56 a22 22 0 01-22-22z" fill="#fff"/>
-        <text x="77" y="34" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="23" fill="#DC2626">Merhaba!</text>
+        <text x="77" y="34" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="23" fill="#e3000f">Merhaba!</text>
       </g></g>
       <g class="fl d2"><g transform="translate(30 250)">
-        <path d="M0 22 a22 22 0 0122-22 h92 a22 22 0 0122 22 v8 a22 22 0 01-22 22 h-30 l-14 18 2-18 h-50 a22 22 0 01-22-22z" fill="#7F1D1D"/>
+        <path d="M0 22 a22 22 0 0122-22 h92 a22 22 0 0122 22 v8 a22 22 0 01-22 22 h-30 l-14 18 2-18 h-50 a22 22 0 01-22-22z" fill="#14161b"/>
         <text x="68" y="34" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="23" fill="#fff">Hallo!</text>
       </g></g>
       <!-- sparkles -->
-      <g fill="#FCA5A5">
+      <g fill="#ffd23f">
         <path d="M232 168 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/>
         <path d="M560 300 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/>
         <path d="M200 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#fff"/>
@@ -501,11 +500,11 @@ footer nav a{text-decoration:none;opacity:.9}
     <h2>Aksiyalar</h2>
     <div class="deals">
       <article class="deal d-gift">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="50" width="88" height="58" rx="10" fill="#fff"/><rect x="10" y="34" width="100" height="24" rx="8" fill="#FCA5A5"/><rect x="52" y="34" width="16" height="74" fill="#DC2626"/><path d="M60 34c-6-18-30-22-30-8 0 8 14 8 30 8zM60 34c6-18 30-22 30-8 0 8-14 8-30 8z" fill="none" stroke="#FCA5A5" stroke-width="7" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="50" width="88" height="58" rx="10" fill="#fff"/><rect x="10" y="34" width="100" height="24" rx="8" fill="#ffd23f"/><rect x="52" y="34" width="16" height="74" fill="#e3000f"/><path d="M60 34c-6-18-30-22-30-8 0 8 14 8 30 8zM60 34c6-18 30-22 30-8 0 8-14 8-30 8z" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linejoin="round"/></svg>
         <div><h3>Birinchi dars bepul</h3><p>Istalgan kursga keling, ustoz va guruh bilan tanishing. Yoqsa, davom etasiz.</p></div>
       </article>
       <article class="deal d-fam">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="38" r="16" fill="#DC2626"/><circle cx="82" cy="46" r="12" fill="#7F1D1D"/><path d="M14 104c0-20 12-36 26-36s26 16 26 36z" fill="#DC2626"/><path d="M62 104c0-16 9-28 20-28s20 12 20 28z" fill="#7F1D1D"/><circle cx="96" cy="22" r="18" fill="#fff"/><text x="96" y="28" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#DC2626">−10%</text></svg>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="38" r="16" fill="#e3000f"/><circle cx="82" cy="46" r="12" fill="#14161b"/><path d="M14 104c0-20 12-36 26-36s26 16 26 36z" fill="#e3000f"/><path d="M62 104c0-16 9-28 20-28s20 12 20 28z" fill="#14161b"/><circle cx="96" cy="22" r="18" fill="#fff"/><text x="96" y="28" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#e3000f">−10%</text></svg>
         <div><h3>Oilaviy chegirma 10%</h3><p>Aka-uka, opa-singil yoki bir oiladan ikki va undan ortiq kishi o'qisa, har biriga 10% chegirma.</p></div>
       </article>
     </div>
@@ -561,12 +560,12 @@ footer nav a{text-decoration:none;opacity:.9}
       <a class="btn b-red" href="#yozilish" data-pick="kids">Farzandimni yozish</a>
     </div>
     <svg viewBox="0 0 420 360" role="img" aria-label="Kitob va harflar kublari bilan o'ynayotgan bolalar uchun illyustratsiya" style="width:100%;height:auto">
-      <ellipse cx="210" cy="330" rx="180" ry="16" fill="#F87171"/>
-      <g transform="translate(40 200)"><rect width="110" height="110" rx="18" fill="#DC2626"/><rect width="110" height="20" rx="10" fill="#F87171"/><text x="55" y="80" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="62" fill="#fff">A</text></g>
-      <g transform="translate(160 220)"><rect width="96" height="96" rx="16" fill="#fff"/><rect y="78" width="96" height="18" rx="8" fill="#FECACA"/><text x="48" y="68" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="54" fill="#DC2626">Б</text></g>
-      <g transform="translate(110 110) rotate(-8)"><rect width="100" height="100" rx="16" fill="#7F1D1D"/><text x="50" y="70" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="52" fill="#FCA5A5">5+</text></g>
-      <g transform="translate(270 180)"><rect width="104" height="132" rx="14" fill="#fff"/><rect x="8" y="8" width="88" height="70" rx="10" fill="#DC2626"/><path d="M26 56 Q52 74 78 56" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="36" cy="34" r="6" fill="#fff"/><circle cx="68" cy="34" r="6" fill="#fff"/><rect x="14" y="92" width="76" height="8" rx="4" fill="#7F1D1D" opacity=".25"/><rect x="14" y="108" width="50" height="8" rx="4" fill="#7F1D1D" opacity=".25"/></g>
-      <g class="fl d1"><g transform="translate(250 60)"><path d="M0 20 a20 20 0 0120-20 h92 a20 20 0 0120 20 v6 a20 20 0 01-20 20 h-60 l-16 16 2-16 h-18 a20 20 0 01-20-20z" fill="#fff"/><text x="66" y="31" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#DC2626">I can!</text></g></g>
+      <ellipse cx="210" cy="330" rx="180" ry="16" fill="#e0b21f"/>
+      <g transform="translate(40 200)"><rect width="110" height="110" rx="18" fill="#e3000f"/><rect width="110" height="20" rx="10" fill="#ff3340"/><text x="55" y="80" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="62" fill="#fff">A</text></g>
+      <g transform="translate(160 220)"><rect width="96" height="96" rx="16" fill="#fff"/><rect y="78" width="96" height="18" rx="8" fill="#e6e8ec"/><text x="48" y="68" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="54" fill="#e3000f">Б</text></g>
+      <g transform="translate(110 110) rotate(-8)"><rect width="100" height="100" rx="16" fill="#14161b"/><text x="50" y="70" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="52" fill="#ffd23f">5+</text></g>
+      <g transform="translate(270 180)"><rect width="104" height="132" rx="14" fill="#fff"/><rect x="8" y="8" width="88" height="70" rx="10" fill="#e3000f"/><path d="M26 56 Q52 74 78 56" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="36" cy="34" r="6" fill="#fff"/><circle cx="68" cy="34" r="6" fill="#fff"/><rect x="14" y="92" width="76" height="8" rx="4" fill="#14161b" opacity=".25"/><rect x="14" y="108" width="50" height="8" rx="4" fill="#14161b" opacity=".25"/></g>
+      <g class="fl d1"><g transform="translate(250 60)"><path d="M0 20 a20 20 0 0120-20 h92 a20 20 0 0120 20 v6 a20 20 0 01-20 20 h-60 l-16 16 2-16 h-18 a20 20 0 01-20-20z" fill="#fff"/><text x="66" y="31" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#e3000f">I can!</text></g></g>
       <path d="M60 80 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#fff"/>
     </svg>
   </div>
@@ -678,27 +677,27 @@ footer nav a{text-decoration:none;opacity:.9}
     </div>
     <svg class="locart" viewBox="0 0 520 380" role="img" aria-label="Texnopark bekati va uning ro'parasidagi WeGroup binosi">
       <rect x="0" y="300" width="520" height="80" fill="var(--soft)"/>
-      <rect x="0" y="318" width="520" height="44" fill="#450A0A"/>
+      <rect x="0" y="318" width="520" height="44" fill="#2a2d34"/>
       <g fill="#fff"><rect x="20" y="337" width="40" height="6" rx="3"/><rect x="110" y="337" width="40" height="6" rx="3"/><rect x="200" y="337" width="40" height="6" rx="3"/><rect x="290" y="337" width="40" height="6" rx="3"/><rect x="380" y="337" width="40" height="6" rx="3"/><rect x="470" y="337" width="40" height="6" rx="3"/></g>
       <!-- building -->
       <g transform="translate(70 70)">
-        <rect width="250" height="230" rx="10" fill="#DC2626"/>
+        <rect width="250" height="230" rx="10" fill="#e3000f"/>
         <rect width="250" height="56" rx="10" fill="#fff"/>
-        <text x="125" y="38" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="30" fill="#DC2626">WEGROUP</text>
-        <g fill="#FEE2E2" opacity=".9"><rect x="22" y="78" width="56" height="44" rx="6"/><rect x="97" y="78" width="56" height="44" rx="6"/><rect x="172" y="78" width="56" height="44" rx="6"/><rect x="22" y="140" width="56" height="44" rx="6"/><rect x="172" y="140" width="56" height="44" rx="6"/></g>
-        <rect x="97" y="140" width="56" height="90" rx="6" fill="#7F1D1D"/>
+        <text x="125" y="38" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="30" fill="#e3000f">WEGROUP</text>
+        <g fill="#ffe1e3" opacity=".9"><rect x="22" y="78" width="56" height="44" rx="6"/><rect x="97" y="78" width="56" height="44" rx="6"/><rect x="172" y="78" width="56" height="44" rx="6"/><rect x="22" y="140" width="56" height="44" rx="6"/><rect x="172" y="140" width="56" height="44" rx="6"/></g>
+        <rect x="97" y="140" width="56" height="90" rx="6" fill="#14161b"/>
         <rect x="160" y="0" width="90" height="230" fill="#000" opacity=".08"/>
       </g>
       <!-- bus stop across -->
       <g transform="translate(370 230)">
-        <rect x="0" y="0" width="120" height="12" rx="6" fill="#7F1D1D"/>
-        <rect x="8" y="12" width="6" height="76" fill="#7F1D1D"/><rect x="106" y="12" width="6" height="76" fill="#7F1D1D"/>
-        <rect x="20" y="20" width="80" height="44" rx="6" fill="#FCA5A5"/>
-        <text x="60" y="40" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#7F1D1D">TEXNOPARK</text>
-        <text x="60" y="56" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#7F1D1D">bekati</text>
+        <rect x="0" y="0" width="120" height="12" rx="6" fill="#14161b"/>
+        <rect x="8" y="12" width="6" height="76" fill="#14161b"/><rect x="106" y="12" width="6" height="76" fill="#14161b"/>
+        <rect x="20" y="20" width="80" height="44" rx="6" fill="#ffd23f"/>
+        <text x="60" y="40" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#14161b">TEXNOPARK</text>
+        <text x="60" y="56" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#14161b">bekati</text>
       </g>
       <!-- pin -->
-      <g class="fl"><g transform="translate(170 0)"><path d="M25 0a25 25 0 0125 25c0 19-25 43-25 43S0 44 0 25A25 25 0 0125 0z" fill="#7F1D1D"/><circle cx="25" cy="24" r="10" fill="#FCA5A5"/></g></g>
+      <g class="fl"><g transform="translate(170 0)"><path d="M25 0a25 25 0 0125 25c0 19-25 43-25 43S0 44 0 25A25 25 0 0125 0z" fill="#14161b"/><circle cx="25" cy="24" r="10" fill="#ffd23f"/></g></g>
     </svg>
   </div>
 </section>
@@ -966,7 +965,7 @@ Birinchi bepul darsga yozilmoqchiman.${testNote}`;
     if (!logoImg.complete) await new Promise(r => { logoImg.onload = logoImg.onerror = r; });
     const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const x = cv.getContext('2d'), F = (w, z) => `${w} ${z}px Nunito, Arial, sans-serif`;
-    x.fillStyle = '#DC2626'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#e3000f'; x.fillRect(0, 0, W, H);
     x.fillStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.arc(W*0.85, H*0.18, 420, 0, 7); x.fill();
     x.beginPath(); x.arc(W*0.1, H*0.92, 360, 0, 7); x.fill();
     if (logoImg.naturalWidth) { const lw = 620; x.drawImage(logoImg, (W-lw)/2, 170, lw, lw*logoImg.naturalHeight/logoImg.naturalWidth); }
@@ -975,20 +974,20 @@ Birinchi bepul darsga yozilmoqchiman.${testNote}`;
     // card
     const cx = 90, cy = 600, cw = W-180, ch = 1000;
     x.fillStyle = '#fff'; x.beginPath(); x.roundRect(cx, cy, cw, ch, 60); x.fill();
-    x.fillStyle = '#7F1D1D'; x.font = F(900, name.length > 18 ? 64 : 80); x.fillText(name, W/2, cy+150, cw-80);
-    x.fillStyle = '#8B3A3A'; x.font = F(800, 46); x.fillText(subj, W/2, cy+230, cw-80);
+    x.fillStyle = '#14161b'; x.font = F(900, name.length > 18 ? 64 : 80); x.fillText(name, W/2, cy+150, cw-80);
+    x.fillStyle = '#5b6170'; x.font = F(800, 46); x.fillText(subj, W/2, cy+230, cw-80);
     // ring
     const rx = W/2, ry = cy+510, r = 200;
     x.lineWidth = 46; x.lineCap = 'round';
-    x.strokeStyle = '#FFF5F5'; x.beginPath(); x.arc(rx, ry, r, 0, 7); x.stroke();
-    x.strokeStyle = '#DC2626'; x.beginPath(); x.arc(rx, ry, r, -Math.PI/2, -Math.PI/2 + 2*Math.PI*score/30); x.stroke();
-    x.fillStyle = '#DC2626'; x.font = F(900, 150); x.fillText(String(score), rx, ry+40);
-    x.fillStyle = '#8B3A3A'; x.font = F(800, 44); x.fillText('30 dan', rx, ry+105);
+    x.strokeStyle = '#f4f5f7'; x.beginPath(); x.arc(rx, ry, r, 0, 7); x.stroke();
+    x.strokeStyle = '#e3000f'; x.beginPath(); x.arc(rx, ry, r, -Math.PI/2, -Math.PI/2 + 2*Math.PI*score/30); x.stroke();
+    x.fillStyle = '#e3000f'; x.font = F(900, 150); x.fillText(String(score), rx, ry+40);
+    x.fillStyle = '#5b6170'; x.font = F(800, 44); x.fillText('30 dan', rx, ry+105);
     // level pill
     x.font = F(900, 46); const pw = Math.min(cw-80, x.measureText(lv).width + 90);
-    x.fillStyle = '#FCA5A5'; x.beginPath(); x.roundRect((W-pw)/2, cy+790, pw, 96, 48); x.fill();
-    x.fillStyle = '#7F1D1D'; x.fillText(lv, W/2, cy+855, cw-120);
-    const d = new Date(); x.fillStyle = '#8B3A3A'; x.font = F(700, 36);
+    x.fillStyle = '#ffd23f'; x.beginPath(); x.roundRect((W-pw)/2, cy+790, pw, 96, 48); x.fill();
+    x.fillStyle = '#14161b'; x.fillText(lv, W/2, cy+855, cw-120);
+    const d = new Date(); x.fillStyle = '#5b6170'; x.font = F(700, 36);
     x.fillText(`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`, W/2, cy+950);
     // bottom
     x.fillStyle = '#fff'; x.font = F(900, 58); x.fillText('Birinchi dars bepul!', W/2, 1740);
@@ -1020,7 +1019,7 @@ Birinchi bepul darsga yozilmoqchiman.${testNote}`;
   }
 
   /* ---- Instagram ---- */
-  const tiles = [['Hello!','#DC2626','#fff'],['AI','#7F1D1D','#FCA5A5'],['1-dars bepul','#FCA5A5','#7F1D1D'],['SMM','#fff','#DC2626'],['Kids','#FCA5A5','#7F1D1D'],['Привет!','#DC2626','#fff'],['−10%','#7F1D1D','#fff'],['Merhaba!','#fff','#DC2626'],['Hallo!','#DC2626','#FCA5A5']];
+  const tiles = [['Hello!','#e3000f','#fff'],['AI','#14161b','#ffd23f'],['1-dars bepul','#ffd23f','#14161b'],['SMM','#fff','#e3000f'],['Kids','#ffd23f','#14161b'],['Привет!','#e3000f','#fff'],['−10%','#14161b','#fff'],['Merhaba!','#fff','#e3000f'],['Hallo!','#e3000f','#ffd23f']];
   $('iggrid').innerHTML = tiles.map(([t,bg,c]) => `<div style="background:${bg};color:${c};${bg==='#fff'?'box-shadow:inset 0 0 0 2px #eee':''}">${t}</div>`).join('');
   const okReel = u => /^https:\/\/www\.instagram\.com\/(reel|p)\/[\w-]+\/?$/.test(u);
   const reels = REELS.filter(okReel);
